@@ -1,4 +1,4 @@
-# Tiny Kopitiam ☕
+# Kopitiam Lepak ☕
 
 A cozy 3D kopitiam management sim for the browser (Three.js). Build your shop, hire staff, then jump in as the boss.
 

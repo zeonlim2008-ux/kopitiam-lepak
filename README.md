@@ -1,10 +1,10 @@
-# Tiny Kopitiam ☕ (kopitiam-lepak)
+# Tiny Kopitiam ☕
 
-A cozy kopitiam management sim for the browser (single HTML file, Three.js). Build your shop, hire staff, then jump in as the boss.
+A cozy 3D kopitiam management sim for the browser (Three.js). Build your shop, hire staff, then jump in as the boss.
 
-- Place tables, chairs, hawker stalls and feng shui items
+- Place tables, chairs, hawker stalls, floor tiles and feng shui items
 - Hire cooks, waiters and cleaners
-- Boss mode: serve, wash dishes, give discounts, throw eggs, spray smoking uncles
-- Works on desktop and phone
+- Boss mode: cook, serve, wash dishes, give discounts, throw eggs, spray smoking uncles
+- Works on desktop and phone, saves automatically
 
-Open `index.html` in a browser (needs internet for Three.js from cdnjs).
+**Play:** enable GitHub Pages (branch `main`, root) and open the site. `index.html` is the landing page and `play.html` is the game.

@@ -1,0 +1,23 @@
+{
+  "name": "Kopitiam Lepak",
+  "short_name": "Kopitiam Lepak",
+  "description": "A cozy 3D kopitiam management sim. Build your shop, hire staff, then step in as the boss.",
+  "start_url": "play.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#fff7e6",
+  "theme_color": "#c93a2e",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

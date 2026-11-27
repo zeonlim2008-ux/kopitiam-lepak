@@ -846,7 +846,17 @@ function starterLayout(){for(let a=0;a<W;a++)floorGrid[a][0]='white';for(let a=0
  [[1,4],[3,4],[4,4],[6,4],[7,4],[9,4],[10,4],[12,4],[3,7],[5,7],[8,7],[10,7]].forEach(([i,j],k)=>P(k%3===2?'stoolBlack':k%2?'chairBlue':'chairRed',i,j));
  P('luckycat',13,9);P('plant',0,9);P('plant',15,9);P('radio',13,3);P('fan',14,5);
  makeStaff({name:'Ah Kow',role:'cook',wage:32,skill:1.15});makeStaff({name:'Rani',role:'cook',wage:30,skill:1.0});makeStaff({name:'Siti',role:'waiter',wage:30,skill:1.2});makeStaff({name:'Ravi',role:'waiter',wage:28,skill:1.1});makeStaff({name:'Pak Samad',role:'cleaner',wage:26,skill:1.0})}
-function newGame(){resetWorld();Object.assign(S,{money:3000,day:1,min:360,speed:1,paused:false,rating:2.5,life:{income:0,served:0,days:0},legend:false,spawnAcc:0,today:newToday()});starterLayout();genCands();S.feng=fengInfo.score;window.__fengReady=true;enterGame();dirtySave()}
+function welcomeTips(){let seen=false;try{seen=localStorage.getItem('kopiLepakSeen')}catch(e){}if(seen)return;try{localStorage.setItem('kopiLepakSeen','1')}catch(e){}
+ const was=S.paused;S.paused=true;openModal(`<div class="box card"><h2>👋 Welcome to Kopitiam Lepak</h2><div style="line-height:1.6;color:var(--ink)">
+ <p><b>1.</b> You start with a small shop, 5 staff and RM3,000. Customers arrive from 7am.</p>
+ <p><b>2.</b> Add <b>tables and chairs</b> before the lunch rush, or parties will leave.</p>
+ <p><b>3.</b> Every <b>stall needs a cook</b> and a free tile beside it. A yellow chip warns you when something is missing.</p>
+ <p><b>4.</b> Place <b>feng shui</b> items (🐱 lucky cat near the door, 📻 radio, 🪴 plants) for more customers and tips.</p>
+ <p><b>5.</b> Tap 🚶 to <b>walk in as the boss</b>: serve, wash dishes, give aunties a discount, egg the rude boy, spray smoking uncles.</p>
+ <p style="color:var(--muted)">Goal: reach 4.5★ and high feng shui over 10 days to become a Legendary Neighbourhood Kopitiam.</p></div>
+ <div style="text-align:right;margin-top:12px"><button class="btn red" data-act="close">Let's open shop!</button></div></div>`,null);
+ const m=$('#modal'),h=()=>{if(m.hidden){S.paused=was;m.removeEventListener('click',h2);clearInterval(iv)}},h2=()=>setTimeout(h,0),iv=setInterval(h,300);m.addEventListener('click',h2)}
+function newGame(){resetWorld();Object.assign(S,{money:3000,day:1,min:360,speed:1,paused:false,rating:2.5,life:{income:0,served:0,days:0},legend:false,spawnAcc:0,today:newToday()});starterLayout();genCands();S.feng=fengInfo.score;window.__fengReady=true;setTimeout(welcomeTips,400);enterGame();dirtySave()}
 function loadGame(){let d;try{d=JSON.parse(localStorage.getItem('tinyKopitiam1')||'null')}catch(e){}if(!d||d.v!==1)return false;
  try{resetWorld();Object.assign(S,{money:d.money,day:d.day,min:360,speed:1,paused:false,rating:d.rating,life:d.life,legend:d.legend,spawnAcc:0,today:newToday()});for(let a=0;a<W;a++)for(let b=0;b<H;b++)floorGrid[a][b]=(d.floor[a]&&FMAP[d.floor[a][b]])?d.floor[a][b]:'terrazzo';redrawFloor();for(const[id,i,j,r]of d.items)if(IMAP[id])placeItem(IMAP[id],i,j,r);for(const s of d.staff)makeStaff(s);cands=d.cands||[];if(!cands.length)genCands();enterGame();return true}catch(e){return false}}
 function enterGame(){S.mode='build';$('#title').hidden=true;for(const id of['#topbar','#bGear','#dock'])$(id).hidden=false;$('#modeLbl').textContent='Step inside as the boss';B.tab='seat';B.sel='tableMarble';B.tool='place';B.rot=0;cam.tx=W/2;cam.tz=H/2+.5;cam.zoom=1.18;cam.az=.72;renderPanel();updateTopbar();hint(TOUCH?'Pick an item, tap the floor to place it. Tap 🚶 to walk in as the boss.':'Pick an item and click to place it (R rotates). Chairs must touch a table. Press Tab to step inside as the boss!',9000)}
